@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Interactive Portfolio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Mohamed Kamaleldin's Portfolio</h1>
+    <nav>
+      <button class="nav-btn" data-target="about">About</button>
+      <button class="nav-btn" data-target="projects">Projects</button>
+      <button class="nav-btn" data-target="contact">Contact</button>
+      <button id="theme-toggle" aria-label="Toggle theme">🌓</button>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about" class="section is-visible">
+      <h2>About Me</h2>
+      <div class="about-flex">
+        <div class="profile-img-container">
+          <img src="assets/images/1-875bab58.jpg" alt="Profile photo" class="profile-img" />
+        </div>
+        <div class="about-copy">
+          <p class="about-text">
+            As an International student with a strong academic foundation from King Fahd University of Petroleum and Minerals,
+            I am a dedicated computer scientist driven by a passion for designing, developing, and implementing innovative applications
+            and solutions. My goal is to leverage a diverse set of technologies and programming languages to create efficient,
+            reliable, and scalable systems that address real-world problems.
+          </p>
+          <div class="prefs">
+            <button id="set-name" class="secondary">Set your name</button>
+            <span id="hello" class="hello"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section is-hidden">
+      <h2>Projects</h2>
+
+      <div class="toolbar">
+        <input id="project-search" type="text" placeholder="Search projects..." aria-label="Search projects" />
+        <div class="filters" role="group" aria-label="Filter projects">
+          <button class="filter-btn is-active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="web">Web</button>
+          <button class="filter-btn" data-filter="cli">CLI</button>
+          <button class="filter-btn" data-filter="flask">Flask</button>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty hidden">No projects match your search.</div>
+
+      <div class="projects-grid" id="project-list">
+        <article class="project" data-tags="web">
+          <div class="image-container">
+            <img src="assets/images/NestJS.svg" alt="NestJS" />
+            <img src="assets/images/Postgresql_elephant.svg" alt="Postgres" />
+            <img src="assets/images/React-icon.svg.png" alt="React" />
+          </div>
+          <h3>Yameenak</h3>
+          <p>A unified platform for customer-to-service interaction with real-time tracking.</p>
+        </article>
+
+        <article class="project" data-tags="cli">
+          <div class="image-container">
+            <img src="assets/images/java-logo-png_seeklogo-158094.png" alt="Java" />
+            <img src="assets/images/Terminalicon2.png" alt="CLI" />
+          </div>
+          <h3>Student Database System</h3>
+          <p>Java-based command-line database system with O(1) operations for searching and editing students.</p>
+        </article>
+
+        <article class="project" data-tags="flask web">
+          <div class="image-container">
+            <img src="assets/images/cib-flask.png" alt="Flask" />
+            <img src="assets/images/Postgresql_elephant.svg" alt="Postgres" />
+            <img src = "assets/images/download.png"/>
+          </div>
+          <h3>InternSphere</h3>
+          <p>Web app connecting students with internships via an intuitive interface.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contact" class="section is-hidden">
+      <h2>Contact</h2>
+      <form id="contact-form" novalidate>
+        <label class="field">
+          <span>Name</span>
+          <input type="text" name="name" required />
+          <small class="error">Please enter your name.</small>
+        </label>
+        <label class="field">
+          <span>Email</span>
+          <input type="email" name="email" required />
+          <small class="error">Please enter a valid email.</small>
+        </label>
+        <label class="field">
+          <span>Message</span>
+          <textarea name="message" rows="4" required></textarea>
+          <small class="error">Message cannot be empty.</small>
+        </label>
+        <button type="submit">Send</button>
+        <div id="form-status" class="status" role="status" aria-live="polite"></div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Mohamed Kamaleldin | 202338790</p>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
